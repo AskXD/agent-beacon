@@ -158,11 +158,14 @@ go run . endpoint dashboard
 
 ## Common Workflows
 
-Run CLI tests:
+Run CLI tests. `make test` builds the embedded hooks binary first.
+`internal/embedded/hooks.bin` is gitignored: a fresh clone cannot compile
+the CLI tests until it exists, and `make clean` replaces it with a
+placeholder that hook tests reject.
 
 ```bash
 cd cli/beacon
-go test ./...
+make test
 go test -race ./internal/endpoint/...
 ```
 
@@ -199,7 +202,7 @@ event schema changes, hook normalization, Collector output, or packaging changes
 prefer the full recommended set:
 
 ```bash
-cd cli/beacon && go test ./...
+cd cli/beacon && make build-hooks-current && go test ./...
 cd cli/beacon && go test -race ./internal/endpoint/...
 cd cli/beacon-hooks && go test ./...
 cd collector-builder/exporter/beaconjsonexporter && go test ./...
